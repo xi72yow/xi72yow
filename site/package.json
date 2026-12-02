@@ -12,17 +12,17 @@
     "vite": "8"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.5",
-    "@astrojs/sitemap": "^3.7.4",
-    "@unocss/astro": "66.12.0",
-    "@unocss/preset-uno": "66.12.0",
-    "@unocss/preset-web-fonts": "66.12.0",
-    "@unocss/transformer-directives": "66.12.0",
-    "astro": "7.4.4",
-    "glob": "14.0.3",
-    "mermaid": "12.2.0",
-    "puppeteer": "25.16.0",
-    "sharp": "0.35.5",
-    "unocss": "66.12.0"
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/sitemap": "^3.7.6",
+    "@unocss/astro": "66.13.0",
+    "@unocss/preset-uno": "66.13.0",
+    "@unocss/preset-web-fonts": "66.13.0",
+    "@unocss/transformer-directives": "66.13.0",
+    "astro": "7.4.13",
+    "glob": "14.0.6",
+    "mermaid": "12.4.0",
+    "puppeteer": "25.19.0",
+    "sharp": "0.35.6",
+    "unocss": "66.13.0"
   }
 }
