@@ -11,7 +11,12 @@ export const baselinePolicy = {
   "style-src-attr": "'unsafe-inline'",
   "font-src": ["'self'", "https://fonts.bunny.net"],
   "img-src": ["'self'", "data:"],
-  "media-src": ["https://github.com", "https://*.githubusercontent.com"],
+  // github.com/user-attachments redirects to github's s3 bucket, csp also checks the redirect target
+  "media-src": [
+    "https://github.com",
+    "https://*.githubusercontent.com",
+    "https://github-production-user-asset-6210df.s3.amazonaws.com",
+  ],
   "object-src": "'none'",
   "base-uri": "'self'",
   "form-action": "'none'",

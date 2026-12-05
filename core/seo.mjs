@@ -21,6 +21,7 @@ export function seoHead(site, route) {
     ${alternates.map(([lang, path]) => html`<link rel="alternate" hreflang="${lang}" href="${absolute(site, path)}">`)}
     ${defaultAlternate && html`<link rel="alternate" hreflang="x-default" href="${absolute(site, defaultAlternate)}">`}
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${site.name}">
     <meta property="og:title" content="${route.title}">
     <meta property="og:description" content="${route.description}">
     <meta property="og:url" content="${url}">
@@ -32,8 +33,10 @@ export function seoHead(site, route) {
       <meta property="og:image" content="${image}">
       <meta property="og:image:width" content="${site.ogImage.width}">
       <meta property="og:image:height" content="${site.ogImage.height}">
+      <meta property="og:image:alt" content="${site.ogImage.alt}">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:image" content="${image}">`}
+      <meta name="twitter:image" content="${image}">
+      <meta name="twitter:image:alt" content="${site.ogImage.alt}">`}
     <meta name="twitter:title" content="${route.title}">
     <meta name="twitter:description" content="${route.description}">
     ${jsonLd && html`<script type="application/ld+json">${raw(JSON.stringify(jsonLd).replace(/</g, "\\u003c"))}</script>`}`;

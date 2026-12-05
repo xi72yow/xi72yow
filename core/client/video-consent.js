@@ -13,7 +13,7 @@ export function initVideoConsent(root = document) {
         });
         container.replaceChildren(video);
         container.removeAttribute("data-video-src");
-        video.play();
+        video.play().catch(() => {});
       },
       { once: true },
     );
