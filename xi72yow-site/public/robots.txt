@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://xi72yow.de/sitemap-index.xml

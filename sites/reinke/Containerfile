@@ -1,0 +1,22 @@
+# build context is the repo root:
+#   podman build -f sites/reinke/Containerfile -t reinke-portfolio .
+
+FROM registry.opencode.de/oci-community/images/attek-solutions-gmbh/nodejs-builder:24-main-amd64@sha256:7ef364ef5c97613f36dd6409559308b39617dabe295499d5a20952682d5ae852 AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+# builder image sets NODE_ENV=production, esbuild is a dev dependency
+RUN npm ci --include=dev --no-audit --no-fund
+COPY core/ core/
+COPY data/ data/
+COPY sites/reinke/ sites/reinke/
+RUN node core/build.mjs sites/reinke
+
+FROM registry.opencode.de/oci-community/images/attek-solutions-gmbh/nodejs:24-main-amd64@sha256:4ae6a388005254f092a5ab0d123fba09bc362db3f3c9bdc33eb58e73d353cff3
+WORKDIR /app
+COPY --from=build /app/core/serve.mjs ./serve.mjs
+COPY --from=build /app/dist/reinke ./dist
+EXPOSE 3000
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD ["node", "-e", "fetch('http://localhost:3000/').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))"]
+# base image entrypoint is /usr/bin/node
+CMD ["serve.mjs", "dist"]

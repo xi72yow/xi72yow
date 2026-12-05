@@ -1,0 +1,18 @@
+{
+  "name": "xi72yow-sites",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "node core/build.mjs sites/reinke sites/xi72yow",
+    "build:reinke": "node core/build.mjs sites/reinke",
+    "build:xi72yow": "node core/build.mjs sites/xi72yow",
+    "dev:reinke": "node --watch-path=core --watch-path=data --watch-path=sites/reinke core/dev.mjs sites/reinke",
+    "dev:xi72yow": "node --watch-path=core --watch-path=data --watch-path=sites/xi72yow core/dev.mjs sites/xi72yow"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
